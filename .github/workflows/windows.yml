@@ -1,0 +1,25 @@
+name: Windows Java
+on: [push, pull_request]
+jobs:
+  run:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile and run from another directory
+        shell: cmd
+        run: |
+          cd /d %TEMP%
+          call "%GITHUB_WORKSPACE%\run_windows.cmd" 4
+          if errorlevel 1 exit /b 1
+          call "%GITHUB_WORKSPACE%\run_windows.cmd" 6
+          if errorlevel 1 exit /b 1
+          call "%GITHUB_WORKSPACE%\run_windows.cmd" 7
+          if errorlevel 1 exit /b 1
+          call "%GITHUB_WORKSPACE%\run_windows.cmd" 9
+          if errorlevel 1 exit /b 1
+          call "%GITHUB_WORKSPACE%\run_windows.cmd" 11
+          if errorlevel 1 exit /b 1
